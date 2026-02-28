@@ -58,18 +58,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend.wsgi.application'
 
-# PostgreSQL via DATABASE_URL env variable, fallback to SQLite locally
+# PostgreSQL - uses DATABASE_URL from Render environment
+# Falls back to SQLite for local development
 DATABASES = {
     'default': dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
     )
 }
 
-# CORS
+# CORS - add your Vercel frontend URL
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:3000",
-    # "https://your-frontend.vercel.app",  <- add your Vercel URL here
+    # "https://your-frontend.vercel.app",  <- uncomment and add your Vercel URL
 ]
 
 AUTH_PASSWORD_VALIDATORS = [
